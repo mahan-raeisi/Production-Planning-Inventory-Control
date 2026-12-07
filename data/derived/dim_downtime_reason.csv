@@ -1,0 +1,11 @@
+reason_id,reason_code,reason_description,category
+1,CHG,Changeover / setup,Planned
+2,PM,Scheduled maintenance,Planned
+3,MTG,Meetings / training,Planned
+4,MAT,Material shortage,Unplanned
+5,EQP,Equipment failure,Unplanned
+6,QAH,Quality hold,Unplanned
+7,OPR,Operator unavailable,Unplanned
+8,UPS,Upstream starvation,Unplanned
+9,UTL,Power / utilities,Unplanned
+10,OTH,Other,Unplanned

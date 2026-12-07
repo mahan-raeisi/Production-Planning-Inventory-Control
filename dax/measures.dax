@@ -1,0 +1,218 @@
+// PlantOPS - measures (table: Measures_table)
+// Copied from powerbi/Plantops Project.pbix.
+
+// ======================================================================
+// Page 1 - Performance to Schedule  (table: schedule_adherence)
+// ======================================================================
+
+Scheduled Units =
+SUM (schedule_adherence[scheduled_units])
+
+Produced Units =
+SUM (schedule_adherence[produced_units])
+
+Units Variance =
+[Produced Units] - [Scheduled Units]
+
+Schedule Adherence % =
+DIVIDE ( [Produced Units], [Scheduled Units] )
+
+Adherence Target % =
+0.95
+
+Adherence Gap pts =
+( [Schedule Adherence %] - [Adherence Target %] ) * 100
+
+Weeks Below 90% =
+COUNTROWS (
+    FILTER (
+        SUMMARIZE ( schedule_adherence, schedule_adherence[week_start], schedule_adherence[line_id] ),
+        CALCULATE ( [Schedule Adherence %] ) < 0.90
+    )
+)
+
+Line Adherence Rank (Worst) =
+VAR ValidLines =
+    FILTER (
+        ALLSELECTED ( dim_line[line_code] ),
+        NOT ISBLANK (
+            CALCULATE ( [Schedule Adherence %] )
+        )
+    )
+RETURN
+    IF (
+        HASONEVALUE ( dim_line[line_code] )
+            && NOT ISBLANK ( [Schedule Adherence %] ),
+        RANKX (
+            ValidLines,
+            [Schedule Adherence %],
+            ,
+            ASC,
+            DENSE
+        )
+    )
+
+Is Worst 3 Line =
+VAR LineRank = [Line Adherence Rank (Worst)]
+RETURN
+    IF (
+        NOT ISBLANK ( LineRank )
+            && LineRank <= 3,
+        1,
+        BLANK ()
+    )
+
+// ======================================================================
+// Page 2 - Inventory vs Target  (table: inventory_position)
+// Snapshots are month end, so every stock measure looks at the latest month in the filter.
+// ======================================================================
+
+Latest Snapshot Date =
+MAX ( inventory_position[snapshot_date] )
+
+On Hand Units =
+CALCULATE (
+    SUM ( inventory_position[qty_on_hand] ),
+    inventory_position[snapshot_date] = MAX ( inventory_position[snapshot_date] )
+)
+
+Inventory Value =
+CALCULATE (
+    SUM ( inventory_position[inventory_value] ),
+    inventory_position[snapshot_date] = MAX ( inventory_position[snapshot_date] )
+)
+
+Safety Stock Units =
+CALCULATE (
+    SUM ( inventory_position[safety_stock] ),
+    inventory_position[snapshot_date] = MAX ( inventory_position[snapshot_date] )
+)
+
+Target Stock Units =
+CALCULATE (
+    SUM ( inventory_position[target_stock] ),
+    inventory_position[snapshot_date] = MAX ( inventory_position[snapshot_date] )
+)
+
+Avg Daily Demand =
+CALCULATE (
+    SUM ( inventory_position[avg_daily_demand] ),
+    inventory_position[snapshot_date] = MAX ( inventory_position[snapshot_date] )
+)
+
+Days of Supply =
+DIVIDE ( [On Hand Units], [Avg Daily Demand] )
+
+Plant Parts =
+CALCULATE (
+    COUNTROWS ( inventory_position ),
+    inventory_position[snapshot_date] = MAX ( inventory_position[snapshot_date] )
+)
+
+At Risk Parts =
+CALCULATE (
+    COUNTROWS ( inventory_position ),
+    inventory_position[snapshot_date] = MAX ( inventory_position[snapshot_date] ),
+    inventory_position[stock_status] IN { "Out of stock", "Below safety stock" }
+)
+
+Out of Stock Parts =
+CALCULATE (
+    COUNTROWS ( inventory_position ),
+    inventory_position[snapshot_date] = MAX ( inventory_position[snapshot_date] ),
+    inventory_position[stock_status] = "Out of stock"
+)
+
+Overstock Parts =
+CALCULATE (
+    COUNTROWS ( inventory_position ),
+    inventory_position[snapshot_date] = MAX ( inventory_position[snapshot_date] ),
+    inventory_position[stock_status] = "Overstock"
+)
+
+At Risk % =
+DIVIDE ( [At Risk Parts], [Plant Parts] )
+
+Overstock % =
+DIVIDE ( [Overstock Parts], [Plant Parts] )
+
+Excess Inventory Value =
+CALCULATE (
+    SUM ( inventory_position[excess_value] ),
+    inventory_position[snapshot_date] = MAX ( inventory_position[snapshot_date] )
+)
+
+// ======================================================================
+// Page 3 - Run Efficiency  (tables: production_runs, production_hourly)
+// ======================================================================
+
+Runs =
+COUNTROWS ( production_runs )
+
+Changeovers =
+SUM ( production_runs[is_changeover] )
+
+Run Hours =
+SUM ( production_runs[production_hours] )
+
+Run Units =
+SUM ( production_runs[units_produced] )
+
+Avg Run Length (h) =
+DIVIDE ( [Run Hours], [Runs] )
+
+Actual Rate (UPH) =
+DIVIDE ( [Run Units], [Run Hours] )
+
+Run Rate % =
+DIVIDE (
+    [Run Units],
+    SUMX ( production_runs, production_runs[production_hours] * production_runs[ideal_rate_uph] )
+)
+
+Changeover Hours =
+DIVIDE ( SUM ( production_runs[changeover_minutes] ), 60 )
+
+Avg Changeover (min) =
+DIVIDE ( SUM ( production_runs[changeover_minutes] ), [Changeovers] )
+
+Changeovers per Week =
+DIVIDE ( [Changeovers], DISTINCTCOUNT ( dim_date[week_start] ) )
+
+Downtime Hours =
+DIVIDE ( SUM ( production_hourly[downtime_minutes] ), 60 )
+
+Scrap % =
+DIVIDE (
+    SUM ( production_hourly[scrap_units] ),
+    SUM ( production_hourly[units_produced] )
+)
+
+// ======================================================================
+// Scatter chart axis limits (Run Length vs. Run Rate)
+// Keeps the axes tight around the 12 lines so the dots don't bunch up.
+// ======================================================================
+
+Scatter X Min =
+MINX(
+    ALLSELECTED(dim_line[line_code]),
+    [Avg Run Length (h)]
+) - 0.10
+
+Scatter X Max =
+MAXX(
+    ALLSELECTED(dim_line[line_code]),
+    [Avg Run Length (h)]
+) + 0.10
+
+Scatter Y Min =
+MINX(
+    ALLSELECTED(dim_line[line_code]),
+    [Run Rate %]
+) - 0.03
+
+Scatter Y Max =
+MAXX(
+    ALLSELECTED(dim_line[line_code]),
+    [Run Rate %]
+) + 0.03

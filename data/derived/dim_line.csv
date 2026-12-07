@@ -1,0 +1,13 @@
+line_id,plant_id,line_code,line_name,product_family,shift_count,ideal_rate_uph
+1,1,PDX-01,Line 01,Enclosures,3,50
+2,1,PDX-02,Line 02,Enclosures,2,43
+3,1,PDX-03,Line 03,Panel Assemblies,2,28
+4,1,PDX-04,Line 04,Brackets,2,175
+5,1,PDX-05,Line 05,Cable Management,2,85
+6,2,BOI-01,Line 01,Fasteners,3,693
+7,2,BOI-02,Line 02,Fasteners,2,640
+8,2,BOI-03,Line 03,Brackets,2,182
+9,2,BOI-04,Line 04,Cable Management,2,87
+10,3,RNO-01,Line 01,Enclosures,2,44
+11,3,RNO-02,Line 02,Panel Assemblies,2,22
+12,3,RNO-03,Line 03,Brackets,3,194

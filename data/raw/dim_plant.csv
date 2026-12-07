@@ -1,0 +1,4 @@
+plant_id,plant_code,plant_name,city,state,square_feet,base_headcount
+1,PDX,Portland Plant,Portland,OR,185000,210
+2,BOI,Boise Plant,Boise,ID,142000,155
+3,RNO,Reno Plant,Reno,NV,98000,105

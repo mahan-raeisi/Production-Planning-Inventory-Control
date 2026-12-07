@@ -1,0 +1,21 @@
+// PlantOPS - calculated columns
+// Copied from powerbi/Plantops Project.pbix.
+
+// inventory_position: 1 on the latest month end, 0 otherwise.
+// Used as a visual filter on the "Inventory Status by Plant and Part" table so it always shows the last month end.
+inventory_position[Is Latest Snapshot] =
+VAR MaxDate =
+    MAXX (
+        ALL ( inventory_position ),
+        inventory_position[snapshot_date]
+    )
+RETURN
+    IF (
+        inventory_position[snapshot_date] = MaxDate,
+        1,
+        0
+    )
+
+// dim_date: short week label (dd/MM). Not used on the current pages.
+dim_date[Week Label] =
+FORMAT ( dim_date[week_start], "dd/MM" )

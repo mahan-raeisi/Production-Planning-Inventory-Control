@@ -1,0 +1,81 @@
+customer_id,customer_code,customer_name,segment,state
+1,C0001,Summit Supply,Government,WA
+2,C0002,Summit Industrial,OEM,TN
+3,C0003,Summit Electric,Distributor,CO
+4,C0004,Summit Systems,Government,GA
+5,C0005,Summit Distribution,Government,CA
+6,C0006,Summit Manufacturing,Distributor,AZ
+7,C0007,Summit Controls,Retail,CA
+8,C0008,Summit Solutions,Distributor,PA
+9,C0009,Summit Hardware,Distributor,UT
+10,C0010,Summit Equipment,OEM,WA
+11,C0011,Cascade Supply,Retail,GA
+12,C0012,Cascade Industrial,Distributor,GA
+13,C0013,Cascade Electric,OEM,CA
+14,C0014,Cascade Systems,OEM,NC
+15,C0015,Cascade Distribution,Distributor,GA
+16,C0016,Cascade Manufacturing,OEM,AZ
+17,C0017,Cascade Controls,Retail,CO
+18,C0018,Cascade Solutions,Distributor,UT
+19,C0019,Cascade Hardware,Distributor,WA
+20,C0020,Cascade Equipment,Distributor,NV
+21,C0021,Pioneer Supply,Distributor,AZ
+22,C0022,Pioneer Industrial,Government,OH
+23,C0023,Pioneer Electric,Distributor,TX
+24,C0024,Pioneer Systems,Government,ID
+25,C0025,Pioneer Distribution,OEM,OR
+26,C0026,Pioneer Manufacturing,OEM,UT
+27,C0027,Pioneer Controls,Distributor,WA
+28,C0028,Pioneer Solutions,Distributor,WA
+29,C0029,Pioneer Hardware,OEM,PA
+30,C0030,Pioneer Equipment,Government,UT
+31,C0031,Granite Supply,OEM,TN
+32,C0032,Granite Industrial,Distributor,NV
+33,C0033,Granite Electric,Retail,NV
+34,C0034,Granite Systems,OEM,CO
+35,C0035,Granite Distribution,Distributor,NC
+36,C0036,Granite Manufacturing,Distributor,CA
+37,C0037,Granite Controls,OEM,CA
+38,C0038,Granite Solutions,Distributor,GA
+39,C0039,Granite Hardware,Government,TX
+40,C0040,Granite Equipment,Distributor,OH
+41,C0041,Blue Ridge Supply,Distributor,AZ
+42,C0042,Blue Ridge Industrial,OEM,IL
+43,C0043,Blue Ridge Electric,Distributor,TN
+44,C0044,Blue Ridge Systems,Distributor,TN
+45,C0045,Blue Ridge Distribution,Distributor,TN
+46,C0046,Blue Ridge Manufacturing,Distributor,AZ
+47,C0047,Blue Ridge Controls,Distributor,IL
+48,C0048,Blue Ridge Solutions,OEM,UT
+49,C0049,Blue Ridge Hardware,Distributor,CO
+50,C0050,Blue Ridge Equipment,Distributor,UT
+51,C0051,Redwood Supply,Retail,ID
+52,C0052,Redwood Industrial,OEM,OR
+53,C0053,Redwood Electric,Distributor,TX
+54,C0054,Redwood Systems,Distributor,GA
+55,C0055,Redwood Distribution,Distributor,PA
+56,C0056,Redwood Manufacturing,Distributor,CO
+57,C0057,Redwood Controls,Government,CO
+58,C0058,Redwood Solutions,OEM,OR
+59,C0059,Redwood Hardware,Distributor,NV
+60,C0060,Redwood Equipment,Distributor,ID
+61,C0061,Ironline Supply,Distributor,ID
+62,C0062,Ironline Industrial,Distributor,WA
+63,C0063,Ironline Electric,OEM,OH
+64,C0064,Ironline Systems,Retail,NC
+65,C0065,Ironline Distribution,Distributor,PA
+66,C0066,Ironline Manufacturing,Distributor,GA
+67,C0067,Ironline Controls,Distributor,TN
+68,C0068,Ironline Solutions,Distributor,IL
+69,C0069,Ironline Hardware,Distributor,TX
+70,C0070,Ironline Equipment,Distributor,GA
+71,C0071,Northwind Supply,Distributor,NC
+72,C0072,Northwind Industrial,Distributor,WA
+73,C0073,Northwind Electric,Distributor,IL
+74,C0074,Northwind Systems,OEM,OH
+75,C0075,Northwind Distribution,Retail,ID
+76,C0076,Northwind Manufacturing,Distributor,TX
+77,C0077,Northwind Controls,Distributor,GA
+78,C0078,Northwind Solutions,Distributor,CO
+79,C0079,Northwind Hardware,Government,TX
+80,C0080,Northwind Equipment,Retail,TX
